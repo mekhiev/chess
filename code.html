@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Адаптивный портал — ПК и телефон</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Portal</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu" class="nav" data-nav>
+        <a href="#news" class="nav-link is-active">Новости</a>
+        <a href="#matches" class="nav-link">Матчи</a>
+        <a href="#stats" class="nav-link">Статистика</a>
+      </nav>
+    </div>
+    <div class="ticker" role="region" aria-label="Бегущая строка">
+      <div class="container ticker-inner">
+        <span class="ticker-badge">LIVE</span>
+        <p class="ticker-text" data-ticker>Загрузка ленты...</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container layout">
+    <section id="news" class="feed">
+      <h1>Лента обновлений</h1>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media"><img src="cover-1.jpg" alt="Обложка обзора" loading="lazy" /></div>
+          <h2>Разбор тура и ключевые эпизоды</h2>
+          <p>Краткая сводка без перегруза: темп, прессинг и замены.</p>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="cover-2.jpg" alt="Тренировочная сессия" loading="lazy" /></div>
+          <h2>Подготовка к следующему выезду</h2>
+          <p>Акцент на стандарты и компактную оборону в низком блоке.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside id="stats" class="sidebar">
+      <h2>Быстрые метрики</h2>
+      <ul class="metrics">
+        <li><span>Владение</span><strong>61%</strong></li>
+        <li><span>Удары в створ</span><strong>7</strong></li>
+        <li><span>xG</span><strong>2.14</strong></li>
+      </ul>
+    </aside>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Мобильная навигация" data-bottom-nav>
+    <a href="#news" class="bottom-nav__link is-active">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span>Новости</span>
+    </a>
+    <a href="#matches" class="bottom-nav__link">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <span>Матчи</span>
+    </a>
+    <a href="#stats" class="bottom-nav__link">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19V9m7 10V5m7 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span>Статистика</span>
+    </a>
+  </nav>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
