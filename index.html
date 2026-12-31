@@ -3,79 +3,120 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Адаптивный портал — ПК и телефон</title>
+  <title>Chess Analyzer — разбор партий</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">Portal</a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Меню">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="nav-menu" class="nav" data-nav>
-        <a href="#news" class="nav-link is-active">Новости</a>
-        <a href="#matches" class="nav-link">Матчи</a>
-        <a href="#stats" class="nav-link">Статистика</a>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="logo" href="#board-section">
+        <span class="logo__mark">♔</span>
+        <span>ChessLab</span>
+      </a>
+      <nav class="topnav" aria-label="Основная навигация">
+        <a href="#board-section" class="topnav__link is-active" data-tab="board">Анализ</a>
+        <a href="#accounts-section" class="topnav__link" data-tab="accounts">Аккаунты</a>
+        <a href="#pgn-section" class="topnav__link" data-tab="pgn">PGN</a>
       </nav>
-    </div>
-    <div class="ticker" role="region" aria-label="Бегущая строка">
-      <div class="container ticker-inner">
-        <span class="ticker-badge">LIVE</span>
-        <p class="ticker-text" data-ticker>Загрузка ленты...</p>
-      </div>
     </div>
   </header>
 
-  <main id="top" class="container layout">
-    <section id="news" class="feed">
-      <h1>Лента обновлений</h1>
-      <div class="cards">
-        <article class="card">
-          <div class="card-media"><img src="cover-1.jpg" alt="Обложка обзора" loading="lazy" /></div>
-          <h2>Разбор тура и ключевые эпизоды</h2>
-          <p>Краткая сводка без перегруза: темп, прессинг и замены.</p>
-        </article>
-        <article class="card">
-          <div class="card-media"><img src="cover-2.jpg" alt="Тренировочная сессия" loading="lazy" /></div>
-          <h2>Подготовка к следующему выезду</h2>
-          <p>Акцент на стандарты и компактную оборону в низком блоке.</p>
-        </article>
+  <main class="container workspace">
+    <section id="board-section" class="board-panel">
+      <div class="eval-bar" aria-label="Оценка позиции">
+        <div class="eval-bar__black" data-eval-black style="height: 50%;"></div>
+        <span class="eval-bar__label" data-eval-text>0.0</span>
+      </div>
+
+      <div class="board-stage">
+        <div class="player-bar">
+          <span class="player-bar__name" data-black-player>Чёрные</span>
+          <span class="player-bar__rating" data-black-rating>—</span>
+        </div>
+
+        <div class="chessboard" id="chessboard" role="grid" aria-label="Шахматная доска"></div>
+
+        <div class="player-bar">
+          <span class="player-bar__name" data-white-player>Белые</span>
+          <span class="player-bar__rating" data-white-rating>—</span>
+        </div>
+
+        <div class="controls" aria-label="Управление партией">
+          <button type="button" class="btn" data-action="first" title="В начало">|◀</button>
+          <button type="button" class="btn" data-action="prev" title="Назад">◀</button>
+          <button type="button" class="btn btn--primary" data-action="auto" title="Авторазбор">▶</button>
+          <button type="button" class="btn" data-action="next" title="Вперёд">▶</button>
+          <button type="button" class="btn" data-action="last" title="В конец">▶|</button>
+          <button type="button" class="btn btn--ghost" data-action="flip" title="Перевернуть доску">⇅</button>
+        </div>
       </div>
     </section>
 
-    <aside id="stats" class="sidebar">
-      <h2>Быстрые метрики</h2>
-      <ul class="metrics">
-        <li><span>Владение</span><strong>61%</strong></li>
-        <li><span>Удары в створ</span><strong>7</strong></li>
-        <li><span>xG</span><strong>2.14</strong></li>
-      </ul>
+    <aside class="inspector">
+      <section class="card">
+        <div class="card__head">
+          <h1>Отчёт по партии</h1>
+          <span class="badge badge--brilliant" data-current-badge>READY</span>
+        </div>
+
+        <div class="accuracy-grid">
+          <div class="accuracy-box">
+            <span class="muted">Белые</span>
+            <strong data-acc-white>94.2%</strong>
+          </div>
+          <div class="accuracy-box">
+            <span class="muted">Чёрные</span>
+            <strong data-acc-black>91.8%</strong>
+          </div>
+        </div>
+
+        <ul class="move-breakdown" data-breakdown></ul>
+      </section>
+
+      <section id="accounts-section" class="card">
+        <h2>Подключение аккаунтов</h2>
+        <p class="muted small">Публичный импорт последних партий по никнейму (без паролей).</p>
+
+        <form class="connect-form" id="connect-form">
+          <div class="connect-row">
+            <select id="platform-select" class="input" aria-label="Платформа">
+              <option value="lichess">Lichess</option>
+              <option value="chesscom">Chess.com</option>
+            </select>
+            <input id="username-input" class="input" type="text" placeholder="Никнейм" autocomplete="off" required />
+            <button type="submit" class="btn btn--primary">Загрузить</button>
+          </div>
+        </form>
+
+        <div class="connected-list" data-connected-accounts></div>
+        <div class="games-list" data-games-list></div>
+      </section>
+
+      <section id="pgn-section" class="card">
+        <h2>Импорт PGN</h2>
+        <textarea id="pgn-input" class="textarea" rows="5" placeholder="Вставь PGN партии..."></textarea>
+        <div class="actions-row">
+          <button type="button" class="btn btn--primary" id="load-pgn-btn">Разобрать PGN</button>
+          <button type="button" class="btn btn--ghost" id="load-demo-btn">Демо-партия</button>
+        </div>
+        <ol class="moves-list" data-moves-list></ol>
+      </section>
     </aside>
   </main>
 
-  <nav class="bottom-nav" aria-label="Мобильная навигация" data-bottom-nav>
-    <a href="#news" class="bottom-nav__link is-active">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 5h16v14H4zM8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-      <span>Новости</span>
+  <nav class="bottom-nav" aria-label="Навигация на телефоне">
+    <a href="#board-section" class="bottom-nav__link is-active" data-tab="board">
+      <span>Доска</span>
     </a>
-    <a href="#matches" class="bottom-nav__link">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
-        <path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </svg>
-      <span>Матчи</span>
+    <a href="#accounts-section" class="bottom-nav__link" data-tab="accounts">
+      <span>Аккаунты</span>
     </a>
-    <a href="#stats" class="bottom-nav__link">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 19V9m7 10V5m7 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-      <span>Статистика</span>
+    <a href="#pgn-section" class="bottom-nav__link" data-tab="pgn">
+      <span>PGN</span>
     </a>
   </nav>
 
-  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.8/dist/esm/chess.js" type="module"></script>
+  <script src="app.js" type="module"></script>
 </body>
 </html>
