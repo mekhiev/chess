@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Chess Analyzer — разбор партий</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>ChessLab — Анализ партий</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
@@ -13,7 +13,7 @@
         <span class="logo__mark">♔</span>
         <span>ChessLab</span>
       </a>
-      <nav class="topnav" aria-label="Основная навигация">
+      <nav class="topnav" aria-label="Навигация">
         <a href="#board-section" class="topnav__link is-active" data-tab="board">Анализ</a>
         <a href="#accounts-section" class="topnav__link" data-tab="accounts">Аккаунты</a>
         <a href="#pgn-section" class="topnav__link" data-tab="pgn">PGN</a>
@@ -56,17 +56,18 @@
       <section class="card">
         <div class="card__head">
           <h1>Отчёт по партии</h1>
-          <span class="badge badge--brilliant" data-current-badge>READY</span>
+          <span class="badge" data-current-badge>СТАРТ</span>
         </div>
+        <p class="status-line" data-status>Готово к разбору</p>
 
         <div class="accuracy-grid">
           <div class="accuracy-box">
-            <span class="muted">Белые</span>
-            <strong data-acc-white>94.2%</strong>
+            <span class="muted">Точность белых</span>
+            <strong data-acc-white>—</strong>
           </div>
           <div class="accuracy-box">
-            <span class="muted">Чёрные</span>
-            <strong data-acc-black>91.8%</strong>
+            <span class="muted">Точность чёрных</span>
+            <strong data-acc-black>—</strong>
           </div>
         </div>
 
@@ -74,9 +75,7 @@
       </section>
 
       <section id="accounts-section" class="card">
-        <h2>Подключение аккаунтов</h2>
-        <p class="muted small">Публичный импорт последних партий по никнейму (без паролей).</p>
-
+        <h2>Аккаунты Lichess / Chess.com</h2>
         <form class="connect-form" id="connect-form">
           <div class="connect-row">
             <select id="platform-select" class="input" aria-label="Платформа">
@@ -84,20 +83,19 @@
               <option value="chesscom">Chess.com</option>
             </select>
             <input id="username-input" class="input" type="text" placeholder="Никнейм" autocomplete="off" required />
-            <button type="submit" class="btn btn--primary">Загрузить</button>
+            <button type="submit" class="btn btn--primary">Найти</button>
           </div>
         </form>
-
         <div class="connected-list" data-connected-accounts></div>
         <div class="games-list" data-games-list></div>
       </section>
 
       <section id="pgn-section" class="card">
-        <h2>Импорт PGN</h2>
+        <h2>PGN и ходы</h2>
         <textarea id="pgn-input" class="textarea" rows="5" placeholder="Вставь PGN партии..."></textarea>
         <div class="actions-row">
-          <button type="button" class="btn btn--primary" id="load-pgn-btn">Разобрать PGN</button>
-          <button type="button" class="btn btn--ghost" id="load-demo-btn">Демо-партия</button>
+          <button type="button" class="btn btn--primary" id="load-pgn-btn">Анализировать</button>
+          <button type="button" class="btn btn--ghost" id="load-demo-btn">Демо</button>
         </div>
         <ol class="moves-list" data-moves-list></ol>
       </section>
@@ -105,18 +103,14 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Навигация на телефоне">
-    <a href="#board-section" class="bottom-nav__link is-active" data-tab="board">
-      <span>Доска</span>
-    </a>
-    <a href="#accounts-section" class="bottom-nav__link" data-tab="accounts">
-      <span>Аккаунты</span>
-    </a>
-    <a href="#pgn-section" class="bottom-nav__link" data-tab="pgn">
-      <span>PGN</span>
-    </a>
+    <a href="#board-section" class="bottom-nav__link is-active" data-tab="board">Доска</a>
+    <a href="#accounts-section" class="bottom-nav__link" data-tab="accounts">Аккаунты</a>
+    <a href="#pgn-section" class="bottom-nav__link" data-tab="pgn">PGN</a>
   </nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.0.0-beta.8/dist/esm/chess.js" type="module"></script>
-  <script src="app.js" type="module"></script>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
+
 </body>
 </html>
